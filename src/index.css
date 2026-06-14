@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 300 12% 5%;
+    --foreground: 40 30% 90%;
+    --card: 320 20% 8%;
+    --card-foreground: 40 30% 90%;
+    --popover: 320 20% 8%;
+    --popover-foreground: 40 30% 90%;
+    --primary: 43 50% 54%;
+    --primary-foreground: 300 12% 5%;
+    --secondary: 330 14% 15%;
+    --secondary-foreground: 40 30% 90%;
+    --muted: 330 14% 15%;
+    --muted-foreground: 330 12% 37%;
+    --accent: 343 45% 67%;
+    --accent-foreground: 300 12% 5%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 330 12% 25%;
+    --input: 330 12% 25%;
+    --ring: 43 50% 54%;
+    --radius: 0px;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-noir text-smoke font-body antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(212, 132, 154, 0.3);
+    color: #F5F0E6;
+  }
+}
+
+@layer components {
+  .brass-metallic {
+    background: linear-gradient(135deg, #C9A84C 0%, #E8D090 25%, #C9A84C 50%, #A08030 75%, #C9A84C 100%);
+  }
+
+  .wood-grain {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 2px,
+        rgba(201, 168, 76, 0.03) 2px,
+        rgba(201, 168, 76, 0.03) 4px
+      ),
+      linear-gradient(180deg, #3D1F1F 0%, #2A1515 50%, #3D1F1F 100%);
+  }
+
+  .wood-grain-dark {
+    background:
+      repeating-linear-gradient(
+        90deg,
+        transparent,
+        transparent 2px,
+        rgba(201, 168, 76, 0.02) 2px,
+        rgba(201, 168, 76, 0.02) 4px
+      ),
+      linear-gradient(180deg, #2A1515 0%, #1F1010 50%, #2A1515 100%);
+  }
+
+  .velvet-texture {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.4) 100%),
+      radial-gradient(ellipse at 30% 20%, rgba(201, 168, 76, 0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 80%, rgba(155, 107, 255, 0.06) 0%, transparent 50%),
+      #0D0B0E;
+  }
+
+  .velvet-texture::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 200px 200px;
+  }
+
+  .velvet-texture--lobby {
+    background:
+      radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,0.5) 100%),
+      radial-gradient(ellipse at 30% 20%, rgba(212, 132, 154, 0.1) 0%, transparent 50%),
+      radial-gradient(ellipse at 70% 80%, rgba(155, 107, 255, 0.08) 0%, transparent 50%),
+      #0D0B0E;
+  }
+
+  .velvet-texture--lobby::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    opacity: 0.03;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 200px 200px;
+  }
+
+  .neon-tube-pink {
+    box-shadow: 0 0 30px rgba(212, 132, 154, 0.3), 0 0 60px rgba(212, 132, 154, 0.1);
+  }
+
+  .neon-tube-purple {
+    box-shadow: 0 0 30px rgba(155, 107, 255, 0.3), 0 0 60px rgba(155, 107, 255, 0.1);
+  }
+
+  .crt-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 3px,
+      rgba(0, 0, 0, 0.03) 3px,
+      rgba(0, 0, 0, 0.03) 4px
+    );
+  }
+
+  .room-vignette {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    background: radial-gradient(
+      ellipse at center,
+      transparent 30%,
+      rgba(0, 0, 0, 0.5) 70%,
+      rgba(0, 0, 0, 0.8) 100%
+    );
+  }
+}
+
+@layer utilities {
+  .text-shadow-neon-pink {
+    text-shadow: 0 0 20px rgba(212, 132, 154, 0.3);
+  }
+
+  .text-shadow-neon-purple {
+    text-shadow: 0 0 20px rgba(155, 107, 255, 0.3);
+  }
+}
